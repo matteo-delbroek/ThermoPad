@@ -1,2 +1,1 @@
 # ThermoPad
-jan peter pan
