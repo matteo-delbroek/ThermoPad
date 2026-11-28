@@ -5,12 +5,4 @@ description: "ThermoPad is a smart Wi-Fi enabled electric heating pad, powered b
 created_at: "2026-11-28"
 ---
 
-# March 20: Designed the PCB layout
 
-Spent the day laying out traces in KiCad. Got the power section done
-and started routing the signal lines. Ran into some clearance issues
-with the USB connector footprint but found a workaround.
-
-![pcb layout](images/pcb-v1.png)
-
-**Total time spent: 4 hours**
