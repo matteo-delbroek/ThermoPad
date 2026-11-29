@@ -1,381 +1,245 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+:root {
+  color-scheme: light dark;
+  --papier: #e9ece6;
+  --inkt: #1d2521;
+  --zacht: #5c665f;
+  --lijn: #c3c9bf;
+  --veld: #f4f6f1;
+  --warm: #b3361f;
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #161a18;
+    --inkt: #e7eae4;
+    --zacht: #98a29a;
+    --lijn: #343b37;
+    --veld: #1e2321;
+    --warm: #e2684c;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background-color: #121212;
-  color: #ffffff;
-  font-family: system-ui, -apple-system, sans-serif;
-  display: flex;
-  justify-content: center;
-  padding: 24px 16px;
+  background: var(--papier);
+  color: var(--inkt);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 20px 18px 56px;
 }
 
-.app-container {
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+main { max-width: 420px; margin: 0 auto; }
 
-.header {
-  text-align: center;
-  margin-bottom: 4px;
-}
-
-h1 {
-  font-size: 1.8rem;
-  color: #ff6b35;
-}
-
-.klok-sub {
-  font-size: 0.85rem;
-  color: #888888;
-  margin-top: 2px;
-}
-
-h2 {
-  font-size: 1.15rem;
-  margin-bottom: 4px;
-}
-
-.kaart {
-  background-color: #1e1e1e;
-  border: 1px solid #2e2e2e;
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.switch-rij {
+header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  align-items: baseline;
+  padding-bottom: 14px;
 }
 
-.status-sub {
-  font-size: 0.9rem;
-  color: #aaaaaa;
+h1 { font-size: 1rem; font-weight: 600; }
+h2 { font-size: 1rem; font-weight: 600; }
+#klokTijd { color: var(--zacht); font-variant-numeric: tabular-nums; }
+
+section { border-top: 1px solid var(--lijn); padding: 22px 0; }
+
+.alleen-lezer {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-#statusTekst, #huidigeTemp {
-  font-weight: bold;
-  color: #ffffff;
+.zacht { color: var(--zacht); }
+
+.meting { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+.uitlezing {
+  font-size: 4.75rem;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
 }
 
-.fout-tekst {
-  font-size: 0.85rem;
-  color: #ff5252;
+.eenheid { font-size: 1.5rem; letter-spacing: 0; color: var(--zacht); margin-left: 4px; }
+
+body[data-staat="verwarmt"] .uitlezing { color: var(--warm); }
+body[data-staat="uit"] .uitlezing,
+body[data-staat="offline"] .uitlezing { color: var(--zacht); }
+
+.status { margin-top: 10px; color: var(--zacht); }
+
+.fout-tekst { margin-top: 8px; color: var(--warm); font-weight: 600; font-size: 0.9rem; }
+
+.aanuit {
+  min-width: 84px;
+  height: 44px;
+  border: 1.5px solid var(--inkt);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--inkt);
+  font: inherit;
   font-weight: 600;
-  margin-top: 6px;
-}
-
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 56px;
-  height: 32px;
-  flex-shrink: 0;
-}
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.schuif {
-  position: absolute;
   cursor: pointer;
-  inset: 0;
-  background-color: #333333;
-  border-radius: 32px;
-  transition: background-color 0.25s ease;
 }
 
-.schuif::before {
-  content: "";
-  position: absolute;
-  height: 24px;
-  width: 24px;
-  left: 4px;
-  bottom: 4px;
-  background-color: #ffffff;
-  border-radius: 50%;
-  transition: transform 0.25s ease;
-}
+.aanuit[aria-checked="true"] { background: var(--inkt); color: var(--papier); }
 
-.switch input:checked + .schuif {
-  background-color: #ff6b35;
-  box-shadow: 0 0 12px rgba(255, 107, 53, 0.5);
-}
-
-.switch input:checked + .schuif::before {
-  transform: translateX(24px);
-}
-
-.switch.klein {
-  width: 46px;
-  height: 26px;
-}
-
-.switch.klein .schuif::before {
-  height: 18px;
-  width: 18px;
-}
-
-.switch.klein input:checked + .schuif::before {
-  transform: translateX(20px);
-}
-
-.slider-container {
-  margin-top: 12px;
-}
-
-.label-rij {
-  display: flex;
-  justify-content: space-between;
-  font-size: 1rem;
-  margin-bottom: 14px;
-  color: #dddddd;
-}
-
-#doelTemp {
-  color: #ff6b35;
-  font-weight: bold;
-  font-size: 1.2rem;
-}
+.rij-label { display: flex; justify-content: space-between; align-items: baseline; }
+.doel { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
+  display: block;
   width: 100%;
-  height: 10px;
-  background: #2c2c2c;
-  border-radius: 5px;
-  outline: none;
+  height: 48px;
+  margin-top: 6px;
+  background: transparent;
   cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 48px;
+  background: repeating-linear-gradient(to right, var(--zacht) 0 1px, transparent 1px calc(100% / 25)) left bottom / 100% 14px no-repeat;
+  border-bottom: 1px solid var(--zacht);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 48px;
+  background: repeating-linear-gradient(to right, var(--zacht) 0 1px, transparent 1px calc(100% / 25)) left bottom / 100% 14px no-repeat;
+  border-bottom: 1px solid var(--zacht);
 }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #ff6b35;
-  border: 3px solid #ffffff;
-  box-shadow: 0 0 10px rgba(255, 107, 53, 0.6);
-  transition: transform 0.15s ease;
-}
-
-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
+  width: 4px;
+  height: 40px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 2px;
+  background: var(--warm);
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #ff6b35;
-  border: 3px solid #ffffff;
-  box-shadow: 0 0 10px rgba(255, 107, 53, 0.6);
-  cursor: pointer;
+  width: 4px;
+  height: 40px;
+  border: none;
+  border-radius: 2px;
+  background: var(--warm);
 }
 
-.schedule-form {
+.schaal-labels {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  background-color: #252525;
-  padding: 14px;
-  border-radius: 12px;
-}
-
-.tijd-rij {
-  display: grid;
-  grid-template-columns: 1fr 1fr 0.8fr;
-  gap: 10px;
-}
-
-.veld-groep {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.veld-groep label {
+  justify-content: space-between;
+  margin-top: 4px;
   font-size: 0.8rem;
-  color: #bbbbbb;
+  color: var(--zacht);
 }
+
+.tijd-rij { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 10px; margin-top: 14px; }
+.veld { display: flex; flex-direction: column; gap: 4px; }
+.veld label { font-size: 0.85rem; color: var(--zacht); }
 
 input[type="time"],
 input[type="number"] {
   width: 100%;
   padding: 10px 8px;
-  border-radius: 8px;
-  border: 1px solid #3a3a3a;
-  background-color: #181818;
-  color: #ffffff;
-  font-size: 0.95rem;
-  color-scheme: dark;
+  border: 1px solid var(--lijn);
+  border-radius: 4px;
+  background: var(--veld);
+  color: var(--inkt);
+  font: inherit;
 }
 
-.dagen-sectie {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.herhaal { margin-top: 18px; }
 
-.dagen-header {
+.herhaal-kop {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  font-size: 0.8rem;
-  color: #bbbbbb;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
 }
 
-.snel-knoppen {
-  display: flex;
-  gap: 6px;
-}
+.presets { display: flex; gap: 12px; }
 
-.knop-preset {
-  background-color: #181818;
-  color: #cccccc;
-  border: 1px solid #3a3a3a;
-  border-radius: 6px;
-  padding: 3px 8px;
-  font-size: 0.75rem;
+.preset {
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--inkt);
+  font: inherit;
+  text-decoration: underline;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
-.knop-preset:hover {
-  border-color: #ff6b35;
-  color: #ffffff;
-}
+.dagen-rij { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 
-.dagen-rij {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.dag-knop {
-  flex: 1;
-  aspect-ratio: 1 / 1;
-  max-width: 42px;
-  border-radius: 50%;
-  border: 1px solid #3a3a3a;
-  background-color: #181818;
-  color: #888888;
-  font-weight: bold;
+.dag {
+  height: 40px;
+  border: 1px solid var(--lijn);
+  border-radius: 4px;
+  background: var(--veld);
+  color: var(--zacht);
+  font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
-.dag-knop.actief {
-  background-color: #ff6b35;
-  border-color: #ff6b35;
-  color: #ffffff;
-  box-shadow: 0 0 8px rgba(255, 107, 53, 0.45);
-}
+.dag[aria-pressed="true"] { background: var(--inkt); border-color: var(--inkt); color: var(--papier); }
 
-.knop-primair {
+.primair {
   width: 100%;
+  margin-top: 18px;
   padding: 12px;
   border: none;
-  border-radius: 10px;
-  background-color: #ff6b35;
-  color: #ffffff;
-  font-weight: bold;
-  font-size: 0.95rem;
+  border-radius: 4px;
+  background: var(--inkt);
+  color: var(--papier);
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s ease;
 }
 
-.knop-primair:hover {
-  opacity: 0.9;
-}
-
-.schedule-lijst {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
-}
+.schedule-lijst { margin-top: 22px; }
 
 .schedule-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #252525;
-  border: 1px solid #333333;
-  border-radius: 12px;
-  padding: 12px 14px;
-  transition: opacity 0.2s ease;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--lijn);
 }
 
-.schedule-item.uitgeschakeld {
-  opacity: 0.55;
-}
+.schedule-item:last-child { border-bottom: 1px solid var(--lijn); }
+.schedule-item.uitgeschakeld .schedule-info { opacity: 0.5; }
 
-.schedule-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
+.schedule-tijd { display: block; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.schedule-meta { display: block; font-size: 0.88rem; color: var(--zacht); }
 
-.schedule-tijd {
-  font-size: 1.1rem;
-  font-weight: bold;
-  color: #ffffff;
-}
+.schedule-acties { display: flex; align-items: center; gap: 16px; }
+.schedule-acties input { width: 22px; height: 22px; accent-color: var(--inkt); cursor: pointer; }
 
-.schedule-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-}
-
-.schedule-temp {
-  color: #ff6b35;
-  font-weight: 700;
-}
-
-.schedule-dagen {
-  color: #aaaaaa;
-}
-
-.schedule-acties {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.knop-verwijder {
-  background: #332020;
-  color: #ff6b6b;
-  border: 1px solid #552b2b;
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 0.85rem;
+.verwijder {
+  border: none;
+  background: none;
+  color: var(--zacht);
+  font: inherit;
+  font-size: 0.88rem;
+  text-decoration: underline;
   cursor: pointer;
 }
 
-.knop-verwijder:hover {
-  background: #4a2525;
-}
+.geen-schedules { color: var(--zacht); font-size: 0.9rem; }
 
-.geen-schedules {
-  text-align: center;
-  font-size: 0.88rem;
-  color: #777777;
-  padding: 8px 0;
+button:focus-visible,
+input:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
