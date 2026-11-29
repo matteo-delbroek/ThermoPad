@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #121212;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 4px;
+  color: #ff6b35;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.kaart {
+  background-color: #1e1e1e;
+  border: 1px solid #2e2e2e;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+/* --- Aan / Uit Toggle Switch --- */
+.switch-rij {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-sub {
+  font-size: 0.9rem;
+  color: #aaaaaa;
+}
+
+#statusTekst, #huidigeTemp {
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.schuif {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #333333;
+  border-radius: 32px;
+  transition: background-color 0.25s ease;
+}
+
+.schuif::before {
+  content: "";
+  position: absolute;
+  height: 24px;
+  width: 24px;
+  left: 4px;
+  bottom: 4px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+
+.switch input:checked + .schuif {
+  background-color: #ff6b35;
+  box-shadow: 0 0 12px rgba(255, 107, 53, 0.5);
+}
+
+.switch input:checked + .schuif::before {
+  transform: translateX(24px);
+}
+
+/* --- Temperatuur Slider --- */
+.slider-container {
+  margin-top: 12px;
+}
+
+.label-rij {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  margin-bottom: 14px;
+  color: #dddddd;
+}
+
+#doelTemp {
+  color: #ff6b35;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  background: #2c2c2c;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff6b35;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.6);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff6b35;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.6);
+  cursor: pointer;
+}
+
+/* --- Schedules Sectie --- */
+.schedule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #252525;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.tijd-rij {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr;
+  gap: 10px;
+}
+
+.veld-groep {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.veld-groep label {
+  font-size: 0.8rem;
+  color: #bbbbbb;
+}
+
+input[type="time"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px 8px;
+  border-radius: 8px;
+  border: 1px solid #3a3a3a;
+  background-color: #181818;
+  color: #ffffff;
+  font-size: 0.95rem;
+  color-scheme: dark;
+}
+
+.knop-primair {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff6b35;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.knop-primair:hover {
+  opacity: 0.9;
+}
+
+.schedule-lijst {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #252525;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.schedule-info strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.schedule-info span {
+  font-size: 0.85rem;
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.schedule-acties {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.knop-verwijder {
+  background: #332020;
+  color: #ff6b6b;
+  border: 1px solid #552b2b;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.knop-verwijder:hover {
+  background: #4a2525;
+}
+
+.geen-schedules {
+  text-align: center;
+  font-size: 0.88rem;
+  color: #777777;
+  padding: 8px 0;
+}
