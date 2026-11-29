@@ -21,11 +21,20 @@ body {
   gap: 16px;
 }
 
-h1 {
-  font-size: 1.8rem;
+.header {
   text-align: center;
   margin-bottom: 4px;
+}
+
+h1 {
+  font-size: 1.8rem;
   color: #ff6b35;
+}
+
+.klok-sub {
+  font-size: 0.85rem;
+  color: #888888;
+  margin-top: 2px;
 }
 
 h2 {
@@ -40,11 +49,11 @@ h2 {
   padding: 20px;
 }
 
-/* --- Aan / Uit Toggle Switch --- */
 .switch-rij {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 
 .status-sub {
@@ -55,6 +64,13 @@ h2 {
 #statusTekst, #huidigeTemp {
   font-weight: bold;
   color: #ffffff;
+}
+
+.fout-tekst {
+  font-size: 0.85rem;
+  color: #ff5252;
+  font-weight: 600;
+  margin-top: 6px;
 }
 
 .switch {
@@ -101,7 +117,20 @@ h2 {
   transform: translateX(24px);
 }
 
-/* --- Temperatuur Slider --- */
+.switch.klein {
+  width: 46px;
+  height: 26px;
+}
+
+.switch.klein .schuif::before {
+  height: 18px;
+  width: 18px;
+}
+
+.switch.klein input:checked + .schuif::before {
+  transform: translateX(20px);
+}
+
 .slider-container {
   margin-top: 12px;
 }
@@ -157,11 +186,10 @@ input[type="range"]::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* --- Schedules Sectie --- */
 .schedule-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   background-color: #252525;
   padding: 14px;
   border-radius: 12px;
@@ -196,6 +224,68 @@ input[type="number"] {
   color-scheme: dark;
 }
 
+.dagen-sectie {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dagen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #bbbbbb;
+}
+
+.snel-knoppen {
+  display: flex;
+  gap: 6px;
+}
+
+.knop-preset {
+  background-color: #181818;
+  color: #cccccc;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.knop-preset:hover {
+  border-color: #ff6b35;
+  color: #ffffff;
+}
+
+.dagen-rij {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dag-knop {
+  flex: 1;
+  aspect-ratio: 1 / 1;
+  max-width: 42px;
+  border-radius: 50%;
+  border: 1px solid #3a3a3a;
+  background-color: #181818;
+  color: #888888;
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dag-knop.actief {
+  background-color: #ff6b35;
+  border-color: #ff6b35;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 107, 53, 0.45);
+}
+
 .knop-primair {
   width: 100%;
   padding: 12px;
@@ -228,18 +318,39 @@ input[type="number"] {
   border: 1px solid #333333;
   border-radius: 12px;
   padding: 12px 14px;
+  transition: opacity 0.2s ease;
 }
 
-.schedule-info strong {
-  display: block;
-  font-size: 1.05rem;
+.schedule-item.uitgeschakeld {
+  opacity: 0.55;
+}
+
+.schedule-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.schedule-tijd {
+  font-size: 1.1rem;
+  font-weight: bold;
   color: #ffffff;
 }
 
-.schedule-info span {
-  font-size: 0.85rem;
+.schedule-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.schedule-temp {
   color: #ff6b35;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.schedule-dagen {
+  color: #aaaaaa;
 }
 
 .schedule-acties {

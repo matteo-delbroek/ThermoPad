@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,16 +9,19 @@
 <body>
 
   <main class="app-container">
-    <h1>ThermoPad</h1>
+    <header class="header">
+      <h1>ThermoPad</h1>
+      <p class="klok-sub">Time: <span id="klokTijd">--:--</span></p>
+    </header>
 
-    <!-- Kaart 1: Aan/Uit Switch + Huidige Temperatuur -->
     <section class="kaart">
       <div class="switch-rij">
         <div>
-          <h2>Verwarming</h2>
+          <h2>Heating</h2>
           <p class="status-sub">
-            Status: <span id="statusTekst">UIT</span> • Nu: <span id="huidigeTemp">--.- °C</span>
+            Status: <span id="statusTekst">OFF</span> • Current: <span id="huidigeTemp">--.- °C</span>
           </p>
+          <p id="foutMelding" class="fout-tekst" hidden></p>
         </div>
 
         <label class="switch">
@@ -28,12 +31,11 @@
       </div>
     </section>
 
-    <!-- Kaart 2: Handmatige Temperatuur Slider -->
     <section class="kaart">
-      <h2>Handmatige temperatuur</h2>
+      <h2>Manual Temperature</h2>
       <div class="slider-container">
         <div class="label-rij">
-          <span>Doeltemperatuur</span>
+          <span>Target Temperature</span>
           <span><span id="doelTemp">38</span> °C</span>
         </div>
 
@@ -49,22 +51,20 @@
       </div>
     </section>
 
-    <!-- Kaart 3: Schedules / Wekkers -->
     <section class="kaart">
       <h2>Schedules</h2>
       <p class="status-sub" style="margin-bottom: 14px;">
-        Stel meerdere tijdvakken in (bijv. ochtend & avond).
+        Set alarm-style heating windows and repeat days.
       </p>
 
-      <!-- Formulier om nieuw schedule toe te voegen -->
       <div class="schedule-form">
         <div class="tijd-rij">
           <div class="veld-groep">
-            <label for="schedStart">Aan om</label>
+            <label for="schedStart">Start at</label>
             <input type="time" id="schedStart" value="21:15">
           </div>
           <div class="veld-groep">
-            <label for="schedStop">Uit om</label>
+            <label for="schedStop">Stop at</label>
             <input type="time" id="schedStop" value="22:00">
           </div>
           <div class="veld-groep">
@@ -73,10 +73,30 @@
           </div>
         </div>
 
-        <button type="button" id="voegToeKnop" class="knop-primair">+ Schedule toevoegen</button>
+        <div class="dagen-sectie">
+          <div class="dagen-header">
+            <span>Repeat</span>
+            <div class="snel-knoppen">
+              <button type="button" class="knop-preset" onclick="kiesPreset('weekdays')">Weekdays</button>
+              <button type="button" class="knop-preset" onclick="kiesPreset('weekend')">Weekend</button>
+              <button type="button" class="knop-preset" onclick="kiesPreset('everyday')">Every day</button>
+            </div>
+          </div>
+
+          <div class="dagen-rij" id="dagenSelector">
+            <button type="button" class="dag-knop actief" data-dag="1">M</button>
+            <button type="button" class="dag-knop actief" data-dag="2">T</button>
+            <button type="button" class="dag-knop actief" data-dag="3">W</button>
+            <button type="button" class="dag-knop actief" data-dag="4">T</button>
+            <button type="button" class="dag-knop actief" data-dag="5">F</button>
+            <button type="button" class="dag-knop" data-dag="6">S</button>
+            <button type="button" class="dag-knop" data-dag="0">S</button>
+          </div>
+        </div>
+
+        <button type="button" id="voegToeKnop" class="knop-primair">+ Add Schedule</button>
       </div>
 
-      <!-- Lijst met aangemaakte schedules -->
       <div id="scheduleLijst" class="schedule-lijst"></div>
     </section>
   </main>
