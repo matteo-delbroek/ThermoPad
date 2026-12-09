@@ -7,6 +7,7 @@ total_time: "12h 48m"
 ---
 
 # November 28, 2026: Planned 5V circuit and created the BOM
+<!-- fabricate:entry 4116 -->
 
 ## November 28, 2026: Planning the circuit and putting together the BOM
 
@@ -24,7 +25,8 @@ Everything came out to €35.81 total, which fits nicely inside the Tier 4 grant
 
 **Total time spent: 1h 42m**
 
-# November 28, 2026: Built and tested the wiring in Wokwi
+# November 28, 2026 (entry 2): Built and tested the wiring in Wokwi
+<!-- fabricate:entry 4122 -->
 
 Before drawing the final schematic in EasyEDA, I put together the circuit in Wokwi to double-check my pinout and make sure the relay switches properly from the ESP32-C3.
 
@@ -37,7 +39,8 @@ I ran a quick test sketch toggling `GPIO 5` every two seconds to verify that the
 
 **Total time spent: 42m**
 
-# November 28, 2026: Completed EasyEDA schematic and finalized Fabricate BOM
+# November 28, 2026 (entry 3): Completed EasyEDA schematic and finalized Fabricate BOM
+<!-- fabricate:entry 4125 -->
 
 After verifying the pinout in Wokwi, I drew the complete hardware schematic for ThermoPad in EasyEDA Standard and exported it for the repository documentation.
 
@@ -51,6 +54,7 @@ Next up is writing the full ESP32-C3 firmware to read temperatures via the Stein
 **Total time spent: 1h 30m**
 
 # November 29, 2026: Planned bedtime timer concept and added wire to BOM
+<!-- fabricate:entry 4179 -->
 
 Today I spent time thinking through how ThermoPad will actually be used in practice, specifically how to use it safely under a pillowcase before going to sleep without wasting power all night.
 
@@ -63,7 +67,8 @@ I also planned out the timer and alarm features I want to build into the future 
 
 **Total time spent: 42m**
 
-# November 29, 2026: Built initial English HTML and CSS layout for ThermoPad
+# November 29, 2026 (entry 2): Built initial English HTML and CSS layout for ThermoPad
+<!-- fabricate:entry 4195 -->
 
 Today I started building the web interface for ThermoPad by writing the base HTML structure (`index.html`) and styling (`style.css`) in English before connecting the backend logic.
 
@@ -78,7 +83,8 @@ At this stage, it is purely the static frontend layout and CSS styling without t
 
 **Total time spent: 1h 12m**
 
-# November 29, 2026: Implemented alarm style schedules and ESP32 communication 
+# November 29, 2026 (entry 3): Implemented alarm style schedules and ESP32 communication
+<!-- fabricate:entry 4200 -->
 
 Today I completed the frontend logic (`script.js`) and updated the HTML and CSS so the ThermoPad web interface is fully functional and ready to communicate with the ESP32-C3.
 
@@ -93,7 +99,8 @@ Next, I will write and flash the C++ firmware (`ThermoPad.ino`) to the ESP32-C3 
 
 **Total time spent: 1h 30m**
 
-# November 29, 2026: Refined web UI, added weekday repeats, raised limit to 50°C
+# November 29, 2026 (entry 4): Refined web UI, added weekday repeats, raised limit to 50°C
+<!-- fabricate:entry 4208 -->
 
 Today I refined the ThermoPad web interface (`index.html`, `style.css`, and `script.js`) to improve its visual polish, usability, and scheduling flexibility.
 
@@ -110,6 +117,7 @@ Next, I will update the ESP32-C3 C++ firmware (`ThermoPad.ino`) to match the new
 **Total time spent: 1h 30m**
 
 # November 30, 2026: Wrote ESP32 firmware, override logic, and secrets setup
+<!-- fabricate:entry 4262 -->
 
 Today I wrote, flashed, and tested the complete ESP32 firmware (`ThermoPad.ino`) and set up secure credential management for the repository.
 
@@ -125,6 +133,7 @@ Next, I will wire up the 10K NTC thermistor and 5V relay module to test real tem
 **Total time spent: 2h 30m**
 
 # December 3, 2026: Designing the "Thermo Pad" 3D Enclosure
+<!-- fabricate:entry 4576 -->
 
 What I did:
 Component & Dimension Research: Looked up the exact physical dimensions for the 5V 1-Channel Relay Module (50 × 26 × 18.5 mm), the ESP32-C3 Super Mini (22.5 × 18 mm), and a standard USB-C connector (allowing for a ~13 × 7.5 mm housing cutout so the plastic plug fits cleanly).   3D Modeling (CAD): Designed a custom two-piece 3D-printable enclosure in Autodesk Fusion for the Thermo Pad project:Main Case: Modeled a hollowed rectangular housing with a rear USB-C port cutout for power/data and raised "Thermo Pad" 3D text extruded on the top face.   Snap/Slide-Fit Lid: Designed a matching closing panel with a stepped inner lip so it slots tightly into the open side of the enclosure without needing screws.
