@@ -1,6 +1,6 @@
 Part,Type,Quantity,Unit price (EUR),Line total (EUR),Link,Vendor,Funding,Notes
 Breadboard 170 points - White,Part,1,1.00,1.00,https://www.tinytronics.nl/en/tools-and-mounting/prototyping-supplies/breadboards/breadboard-170-points-white,tinytronics,Grant,
-Standard Mountable rocker switch - Normal,Part,1,0.50,0.50,https://www.tinytronics.nl/en/switches/manual-switches/rocker-switches/standaard-built-in-rocker-switch-normal,tinytronics,Grant,
+Standard Mountable rocker switch - Normal,Part,1,0.50,0.50,https://www.tinytronics.nl/en/switches/manual-switches/rocker-switches/standaard-built-in-rocker-switch-normal,tinytronics,Already own,
 5V Relay 1-Channel High-active or Low-active,Part,1,2.50,2.50,https://www.tinytronics.nl/en/switches/relays/relay-modules/5v-relay-1-channel-high-active-or-low-active,tinytronics,Grant,
 Heat Resistant Tape - 33m - 20mm - Kapton Compatible,Part,1,5.50,5.50,https://www.tinytronics.nl/en/tools-and-mounting/installation-and-mounting-material/tape/heat-resistant-tape-33m-20mm-kapton-compatible,tinytronics,Grant,
 ESP32-C3 SuperMini Plus Development Board - Soldered Headers,Part,1,5.00,5.00,https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/esp32-c3-supermini-plus-development-board-with-soldered-headers,tinytronics,Grant,
@@ -10,4 +10,4 @@ sourcing map 30pcs 10K Ohm 2W 1% Metal Film Resistor 5 Bands for DIY Electronic 
 5 Pack 10K Temperature Sensor Probe Waterproof 3950 NTC Temperature Sensor Probes Digital Temperature,Part,1,5.99,5.99,https://www.amazon.com.be/-/en/gp/product/B09PR67YBN/ref=ox_sc_act_title_4?smid=A3O7NG2W3KEVOV&psc=1,amazon,Grant,
 Shipping,Shipping,1,8.82,8.82,https://www.tinytronics.nl/en/delivery-information,tinytronics,Grant,
 Total,,,,53.93,,,,
-Grant total,,,,47.75,,,,
+Grant total,,,,47.25,,,,
