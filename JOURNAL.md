@@ -3,7 +3,7 @@ title: "ThermoPad"
 github: "https://github.com/matteo-delbroek/ThermoPad"
 description: "ThermoPad is a WiFi-controlled smart electric heating pad with an ESP32-C3 SuperMini and 5V USB power source.\n\nRegular USB-powered heating pads do not have temperature control and either overheat or cool down randomly. I am developing a new product, ThermoPad, which is going to use closed loop thermal control to address the problem – a 10K NTC thermistor glued to the heating pad surface using Kapton tape will turn a 5V relay module on/off to keep it at a particular warmness level.\n\nThe ESP32-C3 runs a local web interface to show current temperatures, adjust a target temperature level, and configure an automatic shutdown timer in case something goes wrong. All components will be enclosed in a custom made 3D printed housing using Fusion 360 software."
 created_at: "2026-11-28"
-total_time: "12h 48m"
+total_time: "15h 48m"
 ---
 
 # November 28, 2026: Planned 5V circuit and created the BOM
@@ -144,3 +144,16 @@ Component & Dimension Research: Looked up the exact physical dimensions for the 
 ![](https://fabricate.hackclub-assets.com/5d79409864eefaaf17cd5b85b007cb0213a97fc5d54b408403cef2776ad07757/image-png/Schermafbeelding%202026-12-03%20215348.png)
 
 **Total time spent: 1h 30m**
+
+# December 19, 2026: Resized case, added KCD11 switch and cleaned up repo
+<!-- fabricate:entry 6912 -->
+
+Put the whole thing together in Fusion with the breadboard, ESP32-C3, relay module, and KCD11 rocker switch to double check the fit. Good thing I did because the relay was sticking straight through the side wall.
+
+Used Press Pull to make the case and lid wider so everything fits inside with room to spare. Also messed around with Align and Move for a while to get the breadboard flat on the bottom and the rocker switch lined up flush in its cutout on the side wall.
+
+Exported the full Assembly.step and updated the STLs, then cleaned up the repo by putting the firmware and EasyEDA files into their own folders and updating the README.
+![](https://fabricate.hackclub-assets.com/a313814e0f5527e9607e3b2dae7a8994ce1292f76fda1baa5a06bc417250a990/image-png/image.png)
+![](https://fabricate.hackclub-assets.com/6f5ceb543e2fd6cfe6804ee771b34d0f72e1bd0fad8020860718d07775c6af8d/image-png/image.png)
+
+**Total time spent: 3h**
